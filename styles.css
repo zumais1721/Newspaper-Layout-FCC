@@ -1,0 +1,41 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+}
+
+.newspaper-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;   /* 3 equal columns */
+  grid-template-rows: auto 1fr 1fr 1fr; /* auto top row, equal parts below */
+  grid-template-areas:
+    "title title title"
+    "feature-article feature-article cover-image"
+    "secondary-article secondary-article cover-image"
+    "small-article1 small-article2 small-article3";
+  gap: 20px;
+}
+
+/* Grid area mapping */
+.title { grid-area: title; }
+.feature-article { grid-area: feature-article; }
+.secondary-article { grid-area: secondary-article; }
+.cover-image { grid-area: cover-image; }
+.small-article1 { grid-area: small-article1; }
+.small-article2 { grid-area: small-article2; }
+.small-article3 { grid-area: small-article3; }
+
+/* Cover image fits container */
+.cover-image img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Just for visuals */
+.title, .feature-article, .secondary-article,
+.cover-image, .small-article1, .small-article2, .small-article3 {
+  border: 1px solid #333;
+  padding: 10px;
+  background: #f9f9f9;
+}
